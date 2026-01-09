@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIETURE.TECH - 𝐑𝐄𝐆𝐄𝐃𝐈𝐓 𝐗 𝐈𝐎𝐒</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#ff00ff',
+                        accent: '#9933ff',
+                        dark: '#1a0a2e',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+    <div class="notification" id="notification"></div>
+
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand">
+                <span class="dot"></span>
+                <div>
+                    <strong>𝐑𝐄𝐆𝐄𝐃𝐈𝐓 𝐗 𝐈𝐎𝐒</strong>
+                    <small>Trợ Năng REGEDIT Độc Quyền IOS</small>
+                </div>
+            </div>
+            <div class="top-actions">
+                <span class="pill pill-live"><i class="fas fa-circle"></i> TRỰC TUYẾN</span>
+                <button class="ghost-btn" type="button" onclick="openSettings()">
+                    <i class="fas fa-cog"></i> Cài Đặt
+                </button>
+                <button class="ghost-btn" type="button" onclick="openSupportModal()">
+                    <i class="fas fa-headset"></i> Hỗ Trợ
+                </button>
+            </div>
+        </header>
+
+        <header class="hero">
+            <div class="hero-content">
+                <span class="hero-badge"><i class="fas fa-shield-halved"></i> 𝐑𝐄𝐆𝐄𝐃𝐈𝐓  𝐗  𝐈𝐎𝐒</span>
+                <h1 class="hero-title">Bộ Điều Khiển <span class="hero-highlight">Free Fire</span> Chuyên Nghiệp</h1>
+
+                <p class="hero-subtitle">Bảng Điều Khiển Tối Ưu Độc Quyền IOS Được ADMIN KAYROS DEVELOPER Giám Sát FPS Tinh Chỉnh Cấu Hình Nhanh Chỉ Trong 1 Chạm</p>
+                <div class="hero-grid">
+                    <div class="hero-card">
+                        <i class="fas fa-user-shield"></i>
+                        <p class="meta-label">ADMIN</p>
+                        <strong>KAYROS DEVELOPER</strong>
+                        <small>Chế Độ Toàn Quyền</small>
+                    </div>
+                    <div class="hero-card">
+                        <i class="fas fa-code-branch"></i>
+                        <p class="meta-label">Phiên Bản</p>
+                        <strong>1.118</strong>
+                        <small>Phiên Bản Update Toàn Diện</small>
+                    </div>
+                    <div class="hero-card">
+                        <i class="fas fa-lock"></i>
+                        <p class="meta-label">Bảo Vệ</p>
+                        <strong>Key Guard</strong>
+                        <small>DEV API SEVER</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="dashboard" class="dashboard">
+            <section class="panel system-panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow"><i class="fas fa-chart-line"></i> Hiệu Suất Thời Gian Thực</p>
+                        <h3>Trạng Thái Hệ Thống</h3>
+                    </div>
+                    <span class="pill pill-live">TRỰC TIẾP</span>
+                </div>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <svg class="progress-ring" viewBox="0 0 100 100">
+                            <circle class="bg-circle" cx="50" cy="50" r="40"></circle>
+                            <circle id="cpu-progress" class="progress-circle" cx="50" cy="50" r="40"></circle>
+                        </svg>
+                        <div class="stat-details">
+                            <span class="stat-label"><i class="fas fa-microchip"></i> CPU</span>
+                            <span class="stat-value" id="cpu-percent">0%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <svg class="progress-ring" viewBox="0 0 100 100">
+                            <circle class="bg-circle" cx="50" cy="50" r="40"></circle>
+                            <circle id="ram-progress" class="progress-circle" cx="50" cy="50" r="40"></circle>
+                        </svg>
+                        <div class="stat-details">
+                            <span class="stat-label"><i class="fas fa-memory"></i> RAM</span>
+                            <span class="stat-value" id="ram-percent">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <svg class="progress-ring" viewBox="0 0 100 100">
+                            <circle class="bg-circle" cx="50" cy="50" r="40"></circle>
+                            <circle id="network-progress" class="progress-circle" cx="50" cy="50" r="40"></circle>
+                        </svg>
+                        <div class="stat-details">
+                            <span class="stat-label"><i class="fas fa-wifi"></i> NETWORK</span>
+                            <span class="stat-value" id="network-percent">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow"><i class="fas fa-sliders"></i> Tuỳ Chọn Nhanh</p>
+                        <h3>Chế Độ / Tinh Chỉnh</h3>
+                    </div>
+                </div>
+
+                <div class="feature-list">
+                    <div class="feature" data-feature="aimlock">
+                        <div class="feature-info">
+                            <div class="feature-name"><i class="fas fa-crosshairs"></i> 𝐀𝐈𝐌𝐋𝐎𝐂𝐊 𝐑𝐄𝐆𝐄𝐃𝐈𝐓</div>
+                            <div class="feature-desc">Khoá Tâm Bám Đầu</div>
+                        </div>
+                        <label class="toggle-switch"><input type="checkbox" data-feature="aimlock"><span class="slider"></span></label>
+                    </div>
+                    <div class="feature" data-feature="feather">
+                        <div class="feature-info">
+                            <div class="feature-name"><i class="fas fa-feather"></i> 𝐅𝐄𝐀𝐓𝐇𝐄𝐑 𝐀𝐈𝐌 𝐑𝐄𝐆𝐄𝐃𝐈𝐓</div>
+                            <div class="feature-desc">Nhẹ Tâm</div>
+                        </div>
+                        <label class="toggle-switch"><input type="checkbox" data-feature="feather"><span class="slider"></span></label>
+                    </div>
+                    <div class="feature" data-feature="quickswipe">
+                        <div class="feature-info">
+                            <div class="feature-name"><i class="fas fa-hand-pointer"></i> 𝐐𝐔𝐈𝐂𝐊 𝐒𝐖𝐈𝐏𝐄 𝐑𝐄𝐆𝐄𝐃𝐈𝐓</div>
+                            <div class="feature-desc">Nhạy Màn</div>
+                        </div>
+                        <label class="toggle-switch"><input type="checkbox" data-feature="quickswipe"><span class="slider"></span></label>
+                    </div>
+                    <div class="feature" data-feature="steadyhold">
+                        <div class="feature-info">
+                            <div class="feature-name"><i class="fas fa-hand-rock"></i> 𝐒𝐓𝐄𝐀𝐃𝐘 𝐇𝐎𝐋𝐃 𝐑𝐄𝐆𝐄𝐃𝐈𝐓</div>
+                            <div class="feature-desc">Đầm Tâm</div>
+                        </div>
+                        <label class="toggle-switch"><input type="checkbox" data-feature="steadyhold"><span class="slider"></span></label>
+                    </div>
+
+                    <div class="feature" data-feature="anchor">
+                        <div class="feature-info">
+                            <div class="feature-name"><i class="fas fa-anchor"></i> 𝐀𝐍𝐂𝐇𝐎𝐑 𝐀𝐈𝐌 𝐑𝐄𝐆𝐄𝐃𝐈𝐓</div>
+                            <div class="feature-desc">Ghìm Tâm</div>
+                        </div>
+                        <label class="toggle-switch"><input type="checkbox" data-feature="anchor"><span class="slider"></span></label>
+                    </div>
+                    <div class="feature" data-feature="shakefix">
+                        <div class="feature-info">
+                            <div class="feature-name"><i class="fas fa-wave-square"></i> 𝐒𝐇𝐀𝐊𝐄 𝐅𝐈𝐗 𝐑𝐄𝐆𝐄𝐃𝐈𝐓</div>
+                            <div class="feature-desc">Fix Rung</div>
+                        </div>
+                        <label class="toggle-switch"><input type="checkbox" data-feature="shakefix"><span class="slider"></span></label>
+                    </div>
+                    <div class="feature" data-feature="headfix">
+                        <div class="feature-info">
+                            <div class="feature-name"><i class="fas fa-head-side-virus"></i> 𝐇𝐄𝐀𝐃 𝐅𝐈𝐗 𝐑𝐄𝐆𝐄𝐃𝐈𝐓</div>
+                            <div class="feature-desc">Fix Lố</div>
+                        </div>
+                        <label class="toggle-switch"><input type="checkbox" data-feature="headfix"><span class="slider"></span></label>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel insights-panel">
+                <div class="network-card">
+                    <div class="net-metrics">
+                        <div class="net-chip"><i class="fas fa-signal"></i><span class="net-label">Ping</span><span class="net-value" id="pingValue">-- ms</span></div>
+                        <div class="net-chip"><i class="fas fa-wave-square"></i><span class="net-label">Jitter</span><span class="net-value" id="jitterValue">-- ms</span></div>
+                        <div class="net-chip"><i class="fas fa-exclamation-triangle"></i><span class="net-label">Loss</span><span class="net-value" id="lossValue">-- %</span></div>
+                    </div>
+                    <div class="activity-log" id="activityLog">
+                        <div class="log-item"><span class="time">00:00:00</span><span class="text">Hệ thống khởi động</span></div>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow"><i class="fas fa-chart-area"></i> Giám Sát Thời Gian Thực</p>
+                        <h3>Luồng FPS Trực Tiếp</h3>
+                    </div>
+                    <span class="pill pill-soft">Đang Truyền</span>
+                </div>
+                <div class="fps-card">
+                    <div class="chart-box">
+                        <div class="fps-labels">
+                            <span class="max-fps">144 FPS</span>
+                            <span id="currentFps">60 FPS</span>
+                            <span class="min-fps">30 FPS</span>
+                        </div>
+                        <div class="chart-grid"></div>
+                        <svg id="fpsChartSVG" viewBox="0 0 360 200" preserveAspectRatio="none">
+                            <polyline id="fpsLine" points=""></polyline>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="game-launch-card">
+                    <div class="section-heading compact">
+                        <div>
+                            <p class="eyebrow"><i class="fas fa-rocket"></i> Trình Khởi Chạy</p>
+                            <h3>KHỞI CHẠY REGEDIT IOS TẠI</h3>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-launch" type="button" onclick="openFreeFire()">
+                            <i class="fas fa-fire"></i> FREE FIRE
+                        </button>
+                        <button class="btn-launch" type="button" onclick="openFreeFireMax()">
+                            <i class="fas fa-fire-flame-curved"></i> FREE FIRE MAX
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div class="footer">
+            <i class="fas fa-copyright"></i> 2025 BẢN QUYỀN VIETURE GROUP
+        </div>
+    </div>
+
+    <!-- Support Modal -->
+    <div id="supportModal" class="support-modal">
+        <div class="support-dialog">
+            <div class="support-header">
+                <div>
+                    <p class="eyebrow">Hỗ Trợ Nhanh</p>
+                    <h3><i class="fas fa-comments"></i> Liên Hệ Admin</h3>
+                </div>
+                <button class="close-modal" onclick="closeSupportModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <p class="support-desc">Chọn Kênh Liên Hệ Nhanh Nhất Admin Sẽ Nhanh Chóng Trả Lời</p>
+            <div class="support-actions">
+                <a class="support-btn fb" href="https://www.facebook.com/share/16ei2LKRmQ/?mibextid=wwXIfr" target="_blank" rel="noreferrer">
+                    <i class="fab fa-facebook"></i> Facebook
+                </a>
+                <a class="support-btn zalo" href="https://zalo.me/0852446848" target="_blank" rel="noreferrer">
+                    <i class="fas fa-comment-dots"></i> Zalo
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div id="settingsPanel" class="settings-panel">
+        <div class="settings-dialog">
+            <div class="settings-header">
+                <div>
+                    <p class="eyebrow">Tùy Chỉnh</p>
+                    <h3><i class="fas fa-cog"></i> Cài Đặt Nâng Cao</h3>
+                </div>
+                <button class="close-modal" onclick="closeSettingsPanel()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="settings-content">
+                <div class="settings-section">
+                    <h4><i class="fas fa-palette"></i> Giao Diện</h4>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="enableAnimations" checked>
+                            <span>Bật hiệu ứng động</span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="enableParticles" checked>
+                            <span>Hiệu ứng particles</span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="enableSounds" checked>
+                            <span>Âm thanh thông báo</span>
+                        </label>
+                    </div>
+                    <div class="setting-item" style="border: none; padding-top: 10px;">
+                        <button class="settings-btn" onclick="openThemeCustomizer()" style="width: 100%; background: linear-gradient(120deg, rgba(153, 51, 255, 0.2), rgba(255, 0, 255, 0.15)); border-color: rgba(153, 51, 255, 0.4); font-weight: 700;">
+                            <i class="fas fa-paint-brush"></i> Cài Đặt Màu Sắc
+                        </button>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h4><i class="fas fa-chart-line"></i> Hiển Thị</h4>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="showFPS" checked>
+                            <span>Hiển thị FPS Chart</span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="showSystemStats" checked>
+                            <span>Hiển thị System Stats</span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="showActivityLog" checked>
+                            <span>Hiển thị Activity Log</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h4><i class="fas fa-database"></i> Dữ Liệu</h4>
+                    <div class="setting-buttons">
+                        <button class="settings-btn" onclick="exportConfig()">
+                            <i class="fas fa-download"></i> Export Config
+                        </button>
+                        <button class="settings-btn" onclick="importConfig()">
+                            <i class="fas fa-upload"></i> Import Config
+                        </button>
+                        <button class="settings-btn danger" onclick="resetAllSettings()">
+                            <i class="fas fa-trash"></i> Reset All
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="importFileInput" accept=".json" style="display: none;">
+
+    <!-- Theme Customizer Modal -->
+    <div id="themeCustomizer" class="fixed inset-0 z-[400] hidden items-center justify-center bg-black/80 backdrop-blur-xl">
+        <div class="w-full max-w-md mx-4 bg-gradient-to-br from-purple-950 to-purple-900 rounded-3xl border-2 border-purple-500/40 shadow-2xl shadow-purple-500/50 animate-[slideUp_0.4s_cubic-bezier(0.34,1.56,0.64,1)]">
+            <div class="flex items-center justify-between p-6 border-b-2 border-purple-500/30">
+                <div>
+                    <p class="text-xs text-purple-300 uppercase tracking-widest mb-1">TÙY CHỈNH GIAO DIỆN</p>
+                    <h3 class="text-xl font-bold text-purple-400 flex items-center gap-2">
+                        <i class="fas fa-palette"></i> Cài Đặt Màu Sắc
+                    </h3>
+                </div>
+                <button onclick="closeThemeCustomizer()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 transition-all flex items-center justify-center text-white">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
+                <div class="bg-white/5 border border-purple-500/20 rounded-2xl p-5">
+                    <h4 class="text-purple-400 font-semibold mb-4 flex items-center gap-2">
+                        <i class="fas fa-swatchbook"></i> Chủ Đề Màu
+                    </h4>
+                    <div class="grid grid-cols-3 gap-3">
+                        <button onclick="applyTheme('purple')" data-theme="purple" class="preset-btn group flex flex-col items-center gap-2 p-3 rounded-xl border-2 border-white/10 bg-white/5 hover:border-purple-500/50 hover:scale-105 hover:shadow-lg hover:shadow-purple-500/40 transition-all duration-300">
+                            <span class="w-12 h-12 rounded-xl shadow-lg" style="background: linear-gradient(135deg, #ff00ff, #9933ff)"></span>
+                            <span class="text-sm font-semibold text-white">Purple</span>
+                        </button>
+
+                        <button onclick="applyTheme('blue')" data-theme="blue" class="preset-btn group flex flex-col items-center gap-2 p-3 rounded-xl border-2 border-white/10 bg-white/5 hover:border-blue-500/50 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/40 transition-all duration-300">
+                            <span class="w-12 h-12 rounded-xl shadow-lg" style="background: linear-gradient(135deg, #00d4ff, #0066ff)"></span>
+                            <span class="text-sm font-semibold text-white">Blue</span>
+                        </button>
+                        <button onclick="applyTheme('green')" data-theme="green" class="preset-btn group flex flex-col items-center gap-2 p-3 rounded-xl border-2 border-white/10 bg-white/5 hover:border-green-500/50 hover:scale-105 hover:shadow-lg hover:shadow-green-500/40 transition-all duration-300">
+                            <span class="w-12 h-12 rounded-xl shadow-lg" style="background: linear-gradient(135deg, #00ff88, #00cc66)"></span>
+                            <span class="text-sm font-semibold text-white">Green</span>
+                        </button>
+                        <button onclick="applyTheme('red')" data-theme="red" class="preset-btn group flex flex-col items-center gap-2 p-3 rounded-xl border-2 border-white/10 bg-white/5 hover:border-red-500/50 hover:scale-105 hover:shadow-lg hover:shadow-red-500/40 transition-all duration-300">
+                            <span class="w-12 h-12 rounded-xl shadow-lg" style="background: linear-gradient(135deg, #ff0055, #ff3366)"></span>
+                            <span class="text-sm font-semibold text-white">Red</span>
+                        </button>
+                        <button onclick="applyTheme('orange')" data-theme="orange" class="preset-btn group flex flex-col items-center gap-2 p-3 rounded-xl border-2 border-white/10 bg-white/5 hover:border-orange-500/50 hover:scale-105 hover:shadow-lg hover:shadow-orange-500/40 transition-all duration-300">
+                            <span class="w-12 h-12 rounded-xl shadow-lg" style="background: linear-gradient(135deg, #ff6600, #ff9933)"></span>
+                            <span class="text-sm font-semibold text-white">Orange</span>
+                        </button>
+                        <button onclick="applyTheme('cyan')" data-theme="cyan" class="preset-btn group flex flex-col items-center gap-2 p-3 rounded-xl border-2 border-white/10 bg-white/5 hover:border-cyan-500/50 hover:scale-105 hover:shadow-lg hover:shadow-cyan-500/40 transition-all duration-300">
+                            <span class="w-12 h-12 rounded-xl shadow-lg" style="background: linear-gradient(135deg, #00ffff, #00cccc)"></span>
+                            <span class="text-sm font-semibold text-white">Cyan</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 border border-purple-500/20 rounded-2xl p-5">
+                    <h4 class="text-purple-400 font-semibold mb-4 flex items-center gap-2">
+                        <i class="fas fa-circle"></i> Hiệu Ứng Particles
+                    </h4>
+                    <div class="flex items-center justify-between">
+                        <span class="text-white font-medium">Hiệu Ứng Particles</span>
+                        <label class="relative inline-block w-14 h-8 cursor-pointer">
+                            <input type="checkbox" id="particlesToggle" checked onchange="toggleParticles()" class="sr-only peer">
+                            <span class="absolute inset-0 bg-white/10 rounded-full border-2 border-white/20 transition-all peer-checked:bg-gradient-to-r peer-checked:from-purple-500 peer-checked:to-pink-500 peer-checked:border-transparent peer-checked:shadow-lg peer-checked:shadow-purple-500/50"></span>
+                            <span class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full transition-all peer-checked:translate-x-6 peer-checked:bg-purple-950 shadow-md"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 border border-purple-500/20 rounded-2xl p-5">
+                    <h4 class="text-purple-400 font-semibold mb-4 flex items-center gap-2">
+                        <i class="fas fa-sparkles"></i> Hiệu Ứng Glow
+                    </h4>
+                    <div class="flex items-center justify-between">
+                        <span class="text-white font-medium">Hiệu Ứng Glow</span>
+                        <label class="relative inline-block w-14 h-8 cursor-pointer">
+                            <input type="checkbox" id="glowToggle" checked onchange="toggleGlow()" class="sr-only peer">
+                            <span class="absolute inset-0 bg-white/10 rounded-full border-2 border-white/20 transition-all peer-checked:bg-gradient-to-r peer-checked:from-purple-500 peer-checked:to-pink-500 peer-checked:border-transparent peer-checked:shadow-lg peer-checked:shadow-purple-500/50"></span>
+                            <span class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full transition-all peer-checked:translate-x-6 peer-checked:bg-purple-950 shadow-md"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 border border-purple-500/20 rounded-2xl p-5">
+                    <h4 class="text-purple-400 font-semibold mb-4 flex items-center gap-2">
+                        <i class="fas fa-volume-up"></i> Âm Thanh
+                    </h4>
+                    <div class="flex items-center justify-between">
+                        <span class="text-white font-medium">Âm Thanh</span>
+                        <label class="relative inline-block w-14 h-8 cursor-pointer">
+                            <input type="checkbox" id="soundToggle" checked onchange="toggleSound()" class="sr-only peer">
+                            <span class="absolute inset-0 bg-white/10 rounded-full border-2 border-white/20 transition-all peer-checked:bg-gradient-to-r peer-checked:from-purple-500 peer-checked:to-pink-500 peer-checked:border-transparent peer-checked:shadow-lg peer-checked:shadow-purple-500/50"></span>
+                            <span class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full transition-all peer-checked:translate-x-6 peer-checked:bg-purple-950 shadow-md"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 border border-purple-500/20 rounded-2xl p-5">
+                    <button onclick="resetTheme()" class="w-full py-3 px-4 rounded-xl border-2 border-purple-500/30 bg-purple-500/10 text-purple-400 font-bold hover:bg-purple-500/20 hover:border-purple-500/60 hover:shadow-lg hover:shadow-purple-500/40 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2">
+                        <i class="fas fa-undo"></i> Đặt Lại Mặc Định
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="key.js"></script>
+</body>
+</html>
